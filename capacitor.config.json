@@ -1,0 +1,9 @@
+{
+  "appId": "com.toufik.karjehasanah",
+  "appName": "Karj-E-Hasanah",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
