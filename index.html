@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Karj-E-Hasanah</title>
+  <style>
+    :root {
+      --primary: #1b6535;
+      --primary-dark: #134a26;
+      --primary-light: #e9f3ec;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1c2420;
+      --muted: #6b7871;
+      --border: #e3eae6;
+      --green: #1b6535;
+      --green-bg: #eef7f1;
+      --red: #c62828;
+      --red-bg: #fdf0f0;
+      --blue: #1565c0;
+      --blue-bg: #e8f1fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.3px;
+      margin: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--text);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:active {
+      background: var(--border);
+    }
+
+    /* Search Bar */
+    .search-bar-wrap {
+      padding: 0 18px 12px;
+      display: none;
+    }
+
+    .search-bar-wrap.open {
+      display: block;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+      outline: none;
+    }
+
+    /* Container */
+    .container {
+      padding: 0 18px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 14px;
+    }
+
+    /* Dashboard Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .summary-card.receivable {
+      background: var(--green-bg);
+    }
+
+    .summary-card.payable {
+      background: var(--red-bg);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .badge-circle.green { background: var(--green); }
+    .badge-circle.red { background: var(--red); }
+
+    .summary-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .summary-amount {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .summary-card.receivable .summary-amount { color: var(--green); }
+    .summary-card.payable .summary-amount { color: var(--red); }
+
+    .summary-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Hadith Box */
+    .hadith-card {
+      background: var(--green-bg);
+      border: 1px solid #d5e8dc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .hadith-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 10px;
+    }
+
+    .hadith-item {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #2c3832;
+      margin-bottom: 10px;
+    }
+
+    .hadith-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .hadith-ref {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* List Header */
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .list-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .see-all-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Transaction & Contact Cards */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .tx-card:active {
+      transform: scale(0.99);
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .avatar.green { background: var(--green-bg); color: var(--green); }
+    .avatar.red { background: var(--red-bg); color: var(--red); }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tx-right {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .tx-amount {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .tx-amount.green { color: var(--green); }
+    .tx-amount.red { color: var(--red); }
+    .tx-amount.settled { color: var(--muted); }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .status-pill.due-red { background: var(--red-bg); color: var(--red); }
+    .status-pill.due-green { background: var(--green-bg); color: var(--green); }
+    .status-pill.partial { background: var(--blue-bg); color: var(--blue); }
+    .status-pill.paid { background: var(--green-bg); color: var(--green); }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: #eaefec;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Settings List */
+    .settings-group {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .setting-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .setting-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .setting-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #d5dcd8;
+      transition: .25s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 20px;
+      bottom: 82px;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 30px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(27, 101, 53, 0.32);
+      cursor: pointer;
+      z-index: 60;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 66px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 55;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #84918a;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 20, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 20px 28px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      background: #fff;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .type-btn.active-rec {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .type-btn.active-pay {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      background: #edf2ef;
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 11px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    textarea.code-box {
+      width: 100%;
+      height: 110px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: monospace;
+      font-size: 12px;
+      resize: none;
+    }
+
+    /* Lock Screen */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .lock-overlay.active {
+      display: flex;
+    }
+
+    .pin-input {
+      font-size: 24px;
+      letter-spacing: 8px;
+      text-align: center;
+      width: 180px;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      margin: 18px 0;
+      outline: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN Lock Screen -->
+  <div id="lockScreen" class="lock-overlay">
+    <h2 style="margin:0 0 8px;">Karj-E-Hasanah</h2>
+    <p style="margin:0;opacity:0.85;font-size:14px;">অ্যাপ আনলক করতে আপনার পিন দিন</p>
+    <input type="password" id="unlockPinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
+    <button class="btn-primary" style="max-width:180px;background:#fff;color:var(--primary-dark);" onclick="verifyPin()">আনলক করুন</button>
+    <p id="pinError" style="color:#ffcdd2;font-size:13px;margin-top:10px;"></p>
+  </div>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <h1 class="app-title">Karj-E-Hasanah</h1>
+    <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+  </header>
+
+  <div id="searchWrap" class="search-bar-wrap">
+    <input type="text" id="searchInput" class="search-input" placeholder="নাম দিয়ে খুঁজুন..." oninput="renderAll()" />
+  </div>
+
+  <!-- TAB 1: HOME -->
+  <main id="tab-home" class="container">
+    <h2 class="section-heading">দেনা-পাওনার ড্যাশবোর্ড</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card receivable">
+        <div class="summary-top">
+          <span class="badge-circle green">↑</span>
+          <span class="summary-label">আমার পাওনা</span>
+        </div>
+        <div class="summary-amount" id="dashReceivable">৳ ০</div>
+        <div class="summary-sub" id="dashReceivableCount">মোট ০ জনের কাছে</div>
+      </div>
+
+      <div class="summary-card payable">
+        <div class="summary-top">
+          <span class="badge-circle red">↓</span>
+          <span class="summary-label">আমার দেনা</span>
+        </div>
+        <div class="summary-amount" id="dashPayable">৳ ০</div>
+        <div class="summary-sub" id="dashPayableCount">মোট ০ জনকে</div>
+      </div>
+    </div>
+
+    <div class="hadith-card">
+      <h3 class="hadith-title">📖 দ্বীনি নসিহত ও শিক্ষা</h3>
+      <div class="hadith-item">
+        ১. রাসূলুল্লাহ (ﷺ) বলেছেন: "ঋণ পরিশোধের দিক থেকে তোমাদের মধ্যে সর্বোত্তম ব্যক্তি সে-ই, যে সুন্দরভাবে ঋণ পরিশোধ করে।"
+        <span class="hadith-ref">— [সহীহ বুখারী: ২৩০৫]</span>
+      </div>
+      <div class="hadith-item">
+        ২. রাসূলুল্লাহ (ﷺ) বলেছেন: "যে ব্যক্তি কোনো অভাবগ্রস্ত ঋণগ্রহীতাকে (পরিশোধের জন্য) সময় দেয় অথবা তার ঋণ মাফ করে দেয়, আল্লাহ কিয়ামতের দিন তাকে নিজের ছায়ায় আশ্রয় দেবেন।"
+        <span class="hadith-ref">— [সহীহ মুসলিম: ৩০০৬]</span>
+      </div>
+    </div>
+
+    <div class="list-header">
+      <h3 class="list-title">সাম্প্রতিক লেনদেন হিস্ট্রি</h3>
+      <button class="see-all-btn" onclick="switchTab('transactions')">সব দেখুন &gt;</button>
+    </div>
+
+    <div id="recentTxList" class="tx-list"></div>
+  </main>
+
+  <!-- TAB 2: CONTACTS (LEDGER) -->
+  <main id="tab-contacts" class="container" style="display:none;">
+    <h2 class="section-heading">ব্যক্তিগত খতিয়ান</h2>
+    <div id="ledgerList" class="tx-list"></div>
+  </main>
+
+  <!-- TAB 3: ALL TRANSACTIONS -->
+  <main id="tab-transactions" class="container" style="display:none;">
+    <div class="filter-row">
+      <h2 class="section-heading" style="margin:0;">সব লেনদেন</h2>
+      <div class="filter-pills">
+        <button class="pill-btn active" data-filter="all" onclick="setTxFilter('all', this)">সব</button>
+        <button class="pill-btn" data-filter="receivable" onclick="setTxFilter('receivable', this)">পাওনা</button>
+        <button class="pill-btn" data-filter="payable" onclick="setTxFilter('payable', this)">দেনা</button>
+        <button class="pill-btn" data-filter="reminder" onclick="setTxFilter('reminder', this)">তাগাদা (৭ দিন)</button>
+      </div>
+    </div>
+    <div id="allTxList" class="tx-list"></div>
+  </main>
+
+  <!-- TAB 4: SETTINGS -->
+  <main id="tab-settings" class="container" style="display:none;">
+    <h2 class="section-heading">অ্যাপ সেটিংস</h2>
+    <div class="settings-group">
+      <div class="setting-item" onclick="togglePinSetting()">
+        <div class="setting-left">
+          <div class="setting-icon" style="background:#e8f2fc;color:#1976d2;">***</div>
+          <div>
+            <p class="setting-title">পিন লক নিরাপত্তা (PIN Lock)</p>
+            <p class="setting-desc" id="pinStatusText">বর্তমানে কোনো লক সক্রিয় নেই</p>
+          </div>
+        </div>
+        <label class="switch" onclick="event.stopPropagation()">
+          <input type="checkbox" id="pinToggle" onchange="togglePinSetting()" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item" onclick="openBackupModal()">
+        <div class="setting-left">
+          <div class="setting-icon" style="background:var(--green-bg);color:var(--green);">☁↑</div>
+          <div>
+            <p class="setting-title">ডাটা ব্যাকআপ ও শেয়ার</p>
+            <p class="setting-desc">আপনার ডাটা Google Drive, WhatsApp বা মেইলে সেভ করুন</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-item" onclick="openRestoreModal()">
+        <div class="setting-left">
+          <div class="setting-icon" style="background:#f3e8fd;color:#7b1fa2;">☁↓</div>
+          <div>
+            <p class="setting-title">ডাটা রিস্টোর করুন</p>
+            <p class="setting-desc">পূর্বে সেভ করা ব্যাকআপ কোড দিয়ে ডাটা ফিরিয়ে আনুন</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Action Button -->
+  <button class="fab" id="fabBtn" onclick="openAddModal()" aria-label="Add Transaction">+</button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>হোম</span>
+    </button>
+    <button class="nav-btn" data-tab="contacts" onclick="switchTab('contacts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>যোগাযোগ</span>
+    </button>
+    <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>লেনদেন</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>সেটিংস</span>
+    </button>
+  </nav>
+
+  <!-- ADD TRANSACTION MODAL -->
+  <div id="addModal" class="modal-backdrop" onclick="closeModal('addModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">নতুন লেনদেন যোগ করুন</h3>
+        <button class="icon-btn" onclick="closeModal('addModal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">লেনদেনের ধরন</label>
+        <div class="type-toggle">
+          <button type="button" id="btnRec" class="type-btn active-rec" onclick="selectTxType(true)">পাওনা (আমি পাব)</button>
+          <button type="button" id="btnPay" class="type-btn" onclick="selectTxType(false)">দেনা (আমি দেব)</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ব্যক্তির নাম</label>
+        <input type="text" id="txNameInput" class="form-control" placeholder="যেমন: Tarek" list="contactSuggestions" />
+        <datalist id="contactSuggestions"></datalist>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">টাকার পরিমাণ (৳)</label>
+        <input type="number" id="txAmountInput" class="form-control" placeholder="০" step="any" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">তারিখ</label>
+        <input type="date" id="txDateInput" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">পরিশোধের সম্ভাব্য তারিখ / তাগাদা (ঐচ্ছিক)</label>
+        <input type="date" id="txDueDateInput" class="form-control" />
+      </div>
+
+      <button class="btn-primary" onclick="saveNewTransaction()">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+
+  <!-- TRANSACTION DETAIL / PARTIAL PAYMENT MODAL -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeModal('detailModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailTitle">লেনদেনের বিবরণ</h3>
+        <button class="icon-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- BACKUP MODAL -->
+  <div id="backupModal" class="modal-backdrop" onclick="closeModal('backupModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">ডাটা ব্যাকআপ কোড</h3>
+        <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">নিচের কোডটি কপি করে নিরাপদ স্থানে (Google Drive, WhatsApp বা মেইলে) সংরক্ষণ করুন:</p>
+      <textarea id="backupCodeBox" class="code-box" readonly></textarea>
+      <button class="btn-primary" onclick="copyBackupCode()">কোড কপি করুন</button>
+      <button class="btn-secondary" onclick="shareBackupCode()">শেয়ার করুন</button>
+    </div>
+  </div>
+
+  <!-- RESTORE MODAL -->
+  <div id="restoreModal" class="modal-backdrop" onclick="closeModal('restoreModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">ডাটা রিস্টোর করুন</h3>
+        <button class="icon-btn" onclick="closeModal('restoreModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">আপনার পূর্বে সেভ করা Base64 ব্যাকআপ কোডটি নিচে পেস্ট করুন:</p>
+      <textarea id="restoreCodeBox" class="code-box" placeholder="eyJ0cmFuc2FjdGlvbnMi..."></textarea>
+      <button class="btn-primary" onclick="performRestore()">রিস্টোর সম্পন্ন করুন</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'karj_e_hasanah_db_v1';
+    const PIN_KEY = 'karj_e_hasanah_pin';
+
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const BN_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+
+    function toBnNum(val) {
+      return String(val).replace(/\d/g, d => BN_DIGITS[d]);
+    }
+
+    function formatMoney(num) {
+      const clean = Math.round(Math.abs(num) * 100) / 100;
+      const str = Number.isInteger(clean) ? String(clean) : clean.toFixed(2).replace(/\.00$/, '');
+      return '৳ ' + toBnNum(str);
+    }
+
+    function formatBnDate(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      const day = toBnNum(d.getDate());
+      const month = BN_MONTHS[d.getMonth()];
+      const year = toBnNum(d.getFullYear());
+      return `${day} ${month} ${year}`;
+    }
+
+    // Default database schema matching exact backup structure
+    let db = {
+      transactions: [],
+      due_dates: {},
+      partial_payments: {}
+    };
+
+    let currentTab = 'home';
+    let currentFilter = 'all';
+    let newTxIsReceivable = true;
+
+    function loadDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          db = {
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            due_dates: parsed.due_dates && typeof parsed.due_dates === 'object' ? parsed.due_dates : {},
+            partial_payments: parsed.partial_payments && typeof parsed.partial_payments === 'object' ? parsed.partial_payments : {}
+          };
+        } catch (e) {
+          console.error('Failed to parse DB', e);
+        }
+      }
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    // Effective remaining balance calculation matching the app's exact math:
+    // remaining = amount - (partial_payments[id] || 0)
+    // Note: negative partial_payments represent additional loan increases!
+    function getRemainingAmount(tx) {
+      if (tx.isPaid) return 0;
+      const adj = Number(db.partial_payments[tx.id] || 0);
+      const rem = Number(tx.amount) - adj;
+      return rem <= 0 ? 0 : Math.round(rem * 100) / 100;
+    }
+
+    function getStatusInfo(tx) {
+      const rem = getRemainingAmount(tx);
+      const adj = Number(db.partial_payments[tx.id] || 0);
+      if (tx.isPaid || rem === 0) {
+        return { label: 'পরিশোধিত', cls: 'paid', settled: true };
+      }
+      if (adj > 0 && rem < tx.amount) {
+        return { label: 'আংশিক বাকি', cls: 'partial', settled: false };
+      }
+      return {
+        label: 'বাকি',
+        cls: tx.isReceivable ? 'due-green' : 'due-red',
+        settled: false
+      };
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['home', 'contacts', 'transactions', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('fabBtn').style.display = (tab === 'settings') ? 'none' : 'flex';
+      renderAll();
+    }
+
+    function toggleSearch() {
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.toggle('open');
+      if (wrap.classList.contains('open')) {
+        document.getElementById('searchInput').focus();
+      } else {
+        document.getElementById('searchInput').value = '';
+        renderAll();
+      }
+    }
+
+    function setTxFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderAll();
+    }
+
+    function renderTxCard(tx) {
+      const rem = getRemainingAmount(tx);
+      const st = getStatusInfo(tx);
+      const initial = (tx.name || '?').trim().charAt(0).toUpperCase();
+      const typeLabel = tx.isReceivable ? 'পাওনা' : 'দেনা';
+      const amtClass = st.settled ? 'settled' : (tx.isReceivable ? 'green' : 'red');
+      const dueStr = db.due_dates[tx.id] ? ` • তাগাদা: ${formatBnDate(db.due_dates[tx.id])}` : '';
+
+      return `
+        <div class="tx-card" onclick="openDetailModal('${tx.id}')">
+          <div class="tx-left">
+            <div class="avatar green">${initial}</div>
+            <div class="tx-info">
+              <div class="tx-name">${escapeHtml(tx.name)}</div>
+              <div class="tx-meta">${typeLabel} • ${formatBnDate(tx.date)}${dueStr}</div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${amtClass}">${formatMoney(rem)}</div>
+            <span class="status-pill ${st.cls}">${st.label}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      // Sort newest first
+      const sorted = [...db.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      // Dashboard totals
+      let totalRec = 0;
+      let totalPay = 0;
+      const recPeople = new Set();
+      const payPeople = new Set();
+
+      sorted.forEach(tx => {
+        const rem = getRemainingAmount(tx);
+        if (rem > 0) {
+          if (tx.isReceivable) {
+            totalRec += rem;
+            recPeople.add(tx.name.trim());
+          } else {
+            totalPay += rem;
+            payPeople.add(tx.name.trim());
+          }
+        }
+      });
+
+      document.getElementById('dashReceivable').textContent = formatMoney(totalRec);
+      document.getElementById('dashReceivableCount').textContent = `মোট ${toBnNum(recPeople.size)} জনের কাছে`;
+      document.getElementById('dashPayable').textContent = formatMoney(totalPay);
+      document.getElementById('dashPayableCount').textContent = `মোট ${toBnNum(payPeople.size)} জনকে`;
+
+      // Recent list (top 5)
+      const recentFiltered = sorted.filter(t => !q || t.name.toLowerCase().includes(q)).slice(0, 5);
+      document.getElementById('recentTxList').innerHTML = recentFiltered.length
+        ? recentFiltered.map(renderTxCard).join('')
+        : '<div class="empty-state">কোনো লেনদেন পাওয়া যায়নি। নতুন লেনদেন যোগ করতে + বাটনে চাপুন।</div>';
+
+      // All Transactions Tab
+      const now = new Date();
+      const sevenDaysLater = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      const allFiltered = sorted.filter(tx => {
+        if (q && !tx.name.toLowerCase().includes(q)) return false;
+        if (currentFilter === 'receivable') return tx.isReceivable;
+        if (currentFilter === 'payable') return !tx.isReceivable;
+        if (currentFilter === 'reminder') {
+          const rem = getRemainingAmount(tx);
+          if (rem <= 0 || !db.due_dates[tx.id]) return false;
+          const dd = new Date(db.due_dates[tx.id]);
+          return dd <= sevenDaysLater;
+        }
+        return true;
+      });
+
+      document.getElementById('allTxList').innerHTML = allFiltered.length
+        ? allFiltered.map(renderTxCard).join('')
+        : '<div class="empty-state">এই ফিল্টারে কোনো লেনদেন নেই।</div>';
+
+      // Contacts / Personal Ledger Tab
+      const ledgerMap = {};
+      sorted.forEach(tx => {
+        const key = tx.name.trim();
+        if (!ledgerMap[key]) ledgerMap[key] = 0;
+        const rem = getRemainingAmount(tx);
+        ledgerMap[key] += tx.isReceivable ? rem : -rem;
+      });
+
+      const ledgerEntries = Object.entries(ledgerMap)
+        .filter(([name, net]) => Math.abs(net) > 0.001 && (!q || name.toLowerCase().includes(q)));
+
+      document.getElementById('ledgerList').innerHTML = ledgerEntries.length
+        ? ledgerEntries.map(([name, net]) => {
+            const isRec = net > 0;
+            const initial = name.charAt(0).toUpperCase();
+            return `
+              <div class="tx-card" onclick="filterByPerson('${escapeHtml(name)}')">
+                <div class="tx-left">
+                  <div class="avatar ${isRec ? 'green' : 'red'}">${initial}</div>
+                  <div class="tx-info">
+                    <div class="tx-name">${escapeHtml(name)}</div>
+                    <div class="tx-meta">${isRec ? 'আপনি নেট পাবেন' : 'আপনাকে নেট দিতে হবে'}</div>
+                  </div>
+                </div>
+                <div class="tx-right">
+                  <div class="tx-amount ${isRec ? 'green' : 'red'}">${formatMoney(Math.abs(net))}</div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-state">কোনো বকেয়া খতিয়ান নেই।</div>';
+
+      // Update autocomplete suggestions
+      const names = [...new Set(db.transactions.map(t => t.name.trim()))];
+      document.getElementById('contactSuggestions').innerHTML = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
+    }
+
+    function filterByPerson(name) {
+      switchTab('transactions');
+      const wrap = document.getElementById('searchWrap');
+      wrap.classList.add('open');
+      document.getElementById('searchInput').value = name;
+      renderAll();
+    }
+
+    function selectTxType(isRec) {
+      newTxIsReceivable = isRec;
+      document.getElementById('btnRec').className = 'type-btn' + (isRec ? ' active-rec' : '');
+      document.getElementById('btnPay').className = 'type-btn' + (!isRec ? ' active-pay' : '');
+    }
+
+    function openAddModal() {
+      selectTxType(true);
+      document.getElementById('txNameInput').value = '';
+      document.getElementById('txAmountInput').value = '';
+      document.getElementById('txDateInput').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('txDueDateInput').value = '';
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function saveNewTransaction() {
+      const name = document.getElementById('txNameInput').value.trim();
+      const amount = parseFloat(document.getElementById('txAmountInput').value);
+      const dateVal = document.getElementById('txDateInput').value;
+      const dueVal = document.getElementById('txDueDateInput').value;
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        alert('অনুগ্রহ করে সঠিক নাম এবং টাকার পরিমাণ লিখুন।');
+        return;
+      }
+
+      const id = String(Date.now());
+      const isoDate = dateVal ? new Date(dateVal + 'T12:00:00').toISOString().replace('Z', '') : new Date().toISOString().replace('Z', '');
+
+      db.transactions.push({
+        id,
+        name,
+        amount,
+        isReceivable: newTxIsReceivable,
+        date: isoDate,
+        isPaid: false
+      });
+
+      if (dueVal) {
+        db.due_dates[id] = dueVal + 'T00:00:00.000';
+      }
+
+      saveDB();
+      closeModal('addModal');
+      renderAll();
+    }
+
+    function openDetailModal(id) {
+      const tx = db.transactions.find(t => t.id === id);
+      if (!tx) return;
+      const rem = getRemainingAmount(tx);
+      const adj = Number(db.partial_payments[tx.id] || 0);
+      const due = db.due_dates[tx.id] ? db.due_dates[tx.id].slice(0, 10) : '';
+
+      document.getElementById('detailTitle').textContent = tx.name;
+      document.getElementById('detailBody').innerHTML = `
+        <div style="background:var(--bg);padding:12px;border-radius:12px;margin-bottom:14px;font-size:13.5px;line-height:1.7;">
+          <div><strong>ধরন:</strong> ${tx.isReceivable ? 'পাওনা' : 'দেনা'}</div>
+          <div><strong>মূল পরিমাণ:</strong> ${formatMoney(tx.amount)}</div>
+          <div><strong>সমন্বয় / আংশিক পরিশোধ:</strong> ${adj >= 0 ? formatMoney(adj) : '-' + formatMoney(Math.abs(adj))}</div>
+          <div><strong>বর্তমান বাকি:</strong> <span style="font-weight:800;color:${tx.isReceivable ? 'var(--green)' : 'var(--red)'}">${formatMoney(rem)}</span></div>
+          <div><strong>তারিখ:</strong> ${formatBnDate(tx.date)}</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">আংশিক পরিশোধ যোগ করুন (৳)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="number" id="partialPayInput" class="form-control" placeholder="পরিমাণ লিখুন" step="any" />
+            <button class="btn-primary" style="width:auto;margin:0;padding:0 16px;" onclick="addPartialPayment('${tx.id}')">জমা</button>
+          </div>
+          <small style="color:var(--muted);font-size:11.5px;">ঋণ আরও বাড়লে ঋণাত্মক (-) সংখ্যা দিন</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">তাগাদার তারিখ পরিবর্তন</label>
+          <div style="display:flex;gap:8px;">
+            <input type="date" id="editDueInput" class="form-control" value="${due}" />
+            <button class="btn-secondary" style="width:auto;margin:0;padding:0 14px;" onclick="updateDueDate('${tx.id}')">সেভ</button>
+          </div>
+        </div>
+
+        ${!tx.isPaid && rem > 0 ? `<button class="btn-primary" onclick="markAsPaid('${tx.id}')">সম্পূর্ণ পরিশোধিত হিসেবে চিহ্নিত করুন</button>` : ''}
+        <button class="btn-danger" onclick="deleteTransaction('${tx.id}')">লেনদেন মুছে ফেলুন</button>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function addPartialPayment(id) {
+      const tx = db.transactions.find(t => t.id === id);
+      const val = parseFloat(document.getElementById('partialPayInput').value);
+      if (!tx || isNaN(val) || val === 0) return;
+
+      const currentAdj = Number(db.partial_payments[id] || 0);
+      const nextAdj = Math.round((currentAdj + val) * 100) / 100;
+      db.partial_payments[id] = nextAdj;
+
+      if (tx.amount - nextAdj <= 0) {
+        tx.isPaid = true;
+      } else {
+        tx.isPaid = false;
+      }
+
+      saveDB();
+      closeModal('detailModal');
+      renderAll();
+    }
+
+    function updateDueDate(id) {
+      const val = document.getElementById('editDueInput').value;
+      if (val) {
+        db.due_dates[id] = val + 'T00:00:00.000';
+      } else {
+        delete db.due_dates[id];
+      }
+      saveDB();
+      closeModal('detailModal');
+      renderAll();
+    }
+
+    function markAsPaid(id) {
+      const tx = db.transactions.find(t => t.id === id);
+      if (!tx) return;
+      tx.isPaid = true;
+      db.partial_payments[id] = tx.amount;
+      saveDB();
+      closeModal('detailModal');
+      renderAll();
+    }
+
+    function deleteTransaction(id) {
+      if (!confirm('আপনি কি নিশ্চিতভাবে এই লেনদেনটি মুছে ফেলতে চান?')) return;
+      db.transactions = db.transactions.filter(t => t.id !== id);
+      delete db.due_dates[id];
+      delete db.partial_payments[id];
+      saveDB();
+      closeModal('detailModal');
+      renderAll();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // UTF-8 Safe Base64 Backup & Restore
+    function encodeBackup(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function decodeBackup(b64) {
+      const bin = atob(b64.trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function openBackupModal() {
+      document.getElementById('backupCodeBox').value = encodeBackup(db);
+      document.getElementById('backupModal').classList.add('open');
+    }
+
+    function copyBackupCode() {
+      const box = document.getElementById('backupCodeBox');
+      box.select();
+      navigator.clipboard?.writeText(box.value);
+      alert('ব্যাকআপ কোড কপি করা হয়েছে!');
+    }
+
+    function shareBackupCode() {
+      const code = document.getElementById('backupCodeBox').value;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Karj-E-Hasanah Backup',
+          text: code
+        }).catch(() => {});
+      } else {
+        copyBackupCode();
+      }
+    }
+
+    function openRestoreModal() {
+      document.getElementById('restoreCodeBox').value = '';
+      document.getElementById('restoreModal').classList.add('open');
+    }
+
+    function performRestore() {
+      const code = document.getElementById('restoreCodeBox').value.trim();
+      if (!code) return;
+      try {
+        const parsed = decodeBackup(code);
+        if (!parsed || !Array.isArray(parsed.transactions)) {
+          throw new Error('Invalid format');
+        }
+        db = {
+          transactions: parsed.transactions,
+          due_dates: parsed.due_dates || {},
+          partial_payments: parsed.partial_payments || {}
+        };
+        saveDB();
+        closeModal('restoreModal');
+        renderAll();
+        alert('সফলভাবে ডাটা রিস্টোর হয়েছে!');
+      } catch (e) {
+        alert('ভুল ব্যাকআপ কোড! অনুগ্রহ করে সঠিক কোড দিন।');
+      }
+    }
+
+    // PIN Lock Security
+    function updatePinUI() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      const toggle = document.getElementById('pinToggle');
+      const status = document.getElementById('pinStatusText');
+      if (savedPin) {
+        toggle.checked = true;
+        status.textContent = 'পিন লক সক্রিয় আছে';
+      } else {
+        toggle.checked = false;
+        status.textContent = 'বর্তমানে কোনো লক সক্রিয় নেই';
+      }
+    }
+
+    function togglePinSetting() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      if (savedPin) {
+        const check = prompt('পিন লক বন্ধ করতে বর্তমান পিন দিন:');
+        if (check === savedPin) {
+          localStorage.removeItem(PIN_KEY);
+          alert('পিন লক বন্ধ করা হয়েছে।');
+        } else if (check !== null) {
+          alert('ভুল পিন!');
+        }
+      } else {
+        const newPin = prompt('নতুন ৪-৬ সংখ্যার পিন সেট করুন:');
+        if (newPin && /^\d{4,6}$/.test(newPin.trim())) {
+          localStorage.setItem(PIN_KEY, newPin.trim());
+          alert('পিন লক চালু করা হয়েছে।');
+        } else if (newPin !== null) {
+          alert('অনুগ্রহ করে ৪ থেকে ৬ সংখ্যার পিন দিন।');
+        }
+      }
+      updatePinUI();
+    }
+
+    function verifyPin() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      const entered = document.getElementById('unlockPinInput').value.trim();
+      if (entered === savedPin) {
+        document.getElementById('lockScreen').classList.remove('active');
+        document.getElementById('pinError').textContent = '';
+      } else {
+        document.getElementById('pinError').textContent = 'ভুল পিন! আবার চেষ্টা করুন।';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Init
+    loadDB();
+    updatePinUI();
+    if (localStorage.getItem(PIN_KEY)) {
+      document.getElementById('lockScreen').classList.add('active');
+    }
+    renderAll();
+  </script>
+</body>
+</html>
