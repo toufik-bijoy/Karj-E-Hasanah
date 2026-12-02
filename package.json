@@ -1,0 +1,18 @@
+{
+  "name": "karj-e-hasanah",
+  "version": "1.0.0",
+  "description": "Karj-E-Hasanah - Offline Bengali Loan & Debt Tracker Android App",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap init \"Karj-E-Hasanah\" \"com.toufik.karjehasanah\" --web-dir www",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
